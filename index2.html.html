@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dev's Web Dev Academy — HTML, CSS & JavaScript Documentation</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Clean custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.3); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.5); }
+
+    /* Default Word Wrap */
+    .wrap-on {
+      white-space: pre-wrap !important;
+      word-wrap: break-word !important;
+      overflow-wrap: anywhere !important;
+    }
+
+    /* Syntax Highlighting (Dark Mode) */
+    .tok-tag { color: #60a5fa; }
+    .tok-attr { color: #93c5fd; }
+    .tok-val { color: #6ee7b7; }
+    .tok-comment { color: #64748b; font-style: italic; }
+    .tok-doctype { color: #38bdf8; }
+    .tok-kw { color: #c084fc; font-weight: 600; }
+    .tok-num { color: #fbbf24; }
+
+    /* Syntax Highlighting (Light Mode) */
+    html:not(.dark) .tok-tag { color: #1d4ed8; }
+    html:not(.dark) .tok-attr { color: #4338ca; }
+    html:not(.dark) .tok-val { color: #047857; }
+    html:not(.dark) .tok-comment { color: #64748b; }
+    html:not(.dark) .tok-doctype { color: #0284c7; }
+    html:not(.dark) .tok-kw { color: #7e22ce; }
+    html:not(.dark) .tok-num { color: #b45309; }
+
+    /* Inline code pill */
+    .inline-code {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 0.85em;
+      padding: 0.12rem 0.42rem;
+      border-radius: 0.375rem;
+      background-color: rgba(51, 65, 85, 0.55);
+      color: #e2e8f0;
+      border: 1px solid rgba(71, 85, 105, 0.5);
+    }
+    html:not(.dark) .inline-code {
+      background-color: #f1f5f9;
+      color: #0f172a;
+      border-color: #cbd5e1;
+    }
+
+    /* Smooth accordion */
+    .accordion-body {
+      transition: max-height 0.22s ease-out, opacity 0.2s ease-out;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 dark:bg-[#0f172a] dark:text-slate-100 font-sans antialiased transition-colors duration-200 selection:bg-blue-500/30">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 w-full border-b border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-[#0f172a]/95 backdrop-blur-md">
+    <div class="flex h-16 items-center justify-between px-4 lg:px-6 gap-3">
+      
+      <!-- Left: Mobile Drawer Button + Brand -->
+      <div class="flex items-center gap-3 shrink-0">
+        <button id="mobile-menu-btn" aria-label="Open Navigation" class="lg:hidden p-2 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <a href="#top" onclick="selectTrack('html'); return false;" class="flex items-center gap-2.5">
+          <span class="font-mono font-bold text-sm sm:text-base text-blue-600 dark:text-blue-400">&lt;/&gt;</span>
+          <span class="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white whitespace-nowrap">Dev's Web Dev Academy</span>
+        </a>
+      </div>
+
+      <!-- Center: Clean Track Switcher Pills (Desktop) -->
+      <nav id="track-tabs-desktop" class="hidden md:flex items-center gap-1.5 bg-slate-100 dark:bg-[#111827] p-1 rounded-xl border border-slate-200 dark:border-slate-800">
+        <!-- Rendered by JS -->
+      </nav>
+
+      <!-- Right: Search + Dark/Light Toggle -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="relative hidden sm:block">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+          </svg>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Search topics, tags..."
+            oninput="handleSearch(this.value)"
+            class="w-40 lg:w-56 pl-9 pr-3 py-1.5 text-xs sm:text-sm rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-100 dark:bg-[#1e293b]/80 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/60 transition-all"
+          />
+        </div>
+
+        <button id="theme-toggle" onclick="toggleTheme()" aria-label="Toggle Dark/Light Theme" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700/80 bg-slate-100 dark:bg-[#1e293b] text-slate-600 dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+          <!-- Sun Icon (Dark Mode) -->
+          <svg class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m8.66-9h-1M4.34 12h-1m15.36-6.36l-.71.71M6.34 17.66l-.71.71m12.73 0l-.71-.71M6.34 6.34l-.71-.71M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+          </svg>
+          <!-- Moon Icon (Light Mode) -->
+          <svg class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Track Switcher + Search -->
+    <div class="md:hidden px-4 pb-3 pt-2 border-t border-slate-100 dark:border-slate-800/80 space-y-2">
+      <nav id="track-tabs-mobile" class="grid grid-cols-3 gap-1.5 bg-slate-100 dark:bg-[#111827] p-1 rounded-xl border border-slate-200 dark:border-slate-800"></nav>
+      <div class="relative sm:hidden">
+        <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/>
+        </svg>
+        <input
+          type="text"
+          placeholder="Search topics, tags..."
+          oninput="handleSearch(this.value)"
+          class="w-full pl-9 pr-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-[#1e293b] text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/60"
+        />
+      </div>
+    </div>
+
+    <!-- 2. BREADCRUMB BAR -->
+    <div class="border-t border-slate-200/80 dark:border-slate-800/80 bg-slate-50/90 dark:bg-[#111827]/90 px-4 lg:px-6 py-2">
+      <nav id="breadcrumb-bar" aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
+        <!-- Rendered dynamically -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN APP SHELL -->
+  <div class="flex min-h-[calc(100vh-6.25rem)] relative">
+
+    <!-- Mobile Sidebar Backdrop -->
+    <div id="sidebar-backdrop" onclick="closeMobileSidebar()" class="fixed inset-0 z-30 bg-slate-950/60 backdrop-blur-sm hidden lg:hidden"></div>
+
+    <!-- 3. LEFT COLLAPSIBLE SIDEBAR -->
+    <aside id="sidebar" class="fixed lg:sticky top-[6.25rem] left-0 z-30 h-[calc(100vh-6.25rem)] w-72 shrink-0 border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0f172a] transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col">
+      <div class="px-4 py-3.5 border-b border-slate-200 dark:border-slate-800/80">
+        <h2 id="sidebar-heading" class="text-sm font-bold text-slate-900 dark:text-white tracking-tight">HTML Tutorial</h2>
+      </div>
+      <div id="sidebar-categories" class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+        <!-- Accordion categories rendered dynamically -->
+      </div>
+    </aside>
+
+    <!-- 4. MAIN CONTENT AREA -->
+    <main class="flex-1 min-w-0 flex flex-col justify-between bg-white dark:bg-[#0f172a]">
+      <article id="lesson-content" class="w-full max-w-4xl mx-auto px-5 sm:px-8 lg:px-12 py-8 sm:py-10">
+        <!-- Individual Heading + Explanation + Separate Copyable Code Boxes rendered here -->
+      </article>
+
+      <!-- Clean Footer -->
+      <footer class="border-t border-slate-200 dark:border-slate-800/80 py-6 px-6 text-center bg-slate-50/40 dark:bg-[#111827]/40">
+        <p class="text-xs text-slate-500 dark:text-slate-400">
+          © 2026 <span class="font-semibold text-slate-800 dark:text-slate-200">Dev's Web Dev Academy</span> — Clean Developer Documentation & Tutorials
+        </p>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT DATA & APP LOGIC                                             -->
+  <!-- ======================================================================= -->
+  <script>
+    // Complete Structured Curriculum
+    const TRACKS = {
+      html: {
+        name: 'HTML',
+        tutorialTitle: 'HTML Tutorial',
+        mode: 'html',
+        categories: [
+          {
+            id: 'html-intro',
+            title: 'Introduction',
+            lessons: [
+              {
+                id: 'html-overview',
+                title: 'HTML Overview',
+                intro: 'HTML (HyperText Markup Language) is the standard markup language used to structure content on the web.',
+                sections: [
+                  {
+                    heading: 'What is HTML?',
+                    desc: 'HTML uses simple tags wrapped in angle brackets to define headings, paragraphs, links, images, and forms.',
+                    code: `<h1>Hello, Web Developer!</h1>\n<p>HTML structures every webpage you visit.</p>`
+                  },
+                  {
+                    heading: 'HTML Comments',
+                    desc: 'Use comments to leave helpful notes in your code. Browsers ignore everything inside comment tags.',
+                    code: `<!-- This is a comment. It will not appear on the page. -->`
+                  }
+                ]
+              },
+              {
+                id: 'html-structure',
+                title: 'Basic Structure',
+                intro: 'Every modern HTML5 document follows a standard boilerplate structure.',
+                sections: [
+                  {
+                    heading: 'HTML5 Boilerplate',
+                    desc: 'The <code class="inline-code">head</code> holds metadata and page settings, while <code class="inline-code">body</code> holds visible content.',
+                    code: `<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <title>My First Page</title>\n</head>\n<body>\n  <h1>Welcome to Dev's Web Dev Academy</h1>\n</body>\n</html>`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'html-basic-tags',
+            title: 'HTML Basic Tags',
+            lessons: [
+              {
+                id: 'html-headings-p',
+                title: 'Headings & Paragraphs',
+                intro: 'Define clear text hierarchy using six heading levels and paragraph tags.',
+                sections: [
+                  {
+                    heading: 'Headings (h1 to h6)',
+                    desc: 'Use <code class="inline-code">h1</code> for the main page title and <code class="inline-code">h2</code>–<code class="inline-code">h6</code> for subheadings.',
+                    code: `<h1>Main Heading (Largest)</h1>\n<h2>Section Heading</h2>\n<h3>Sub-section Heading</h3>`
+                  },
+                  {
+                    heading: 'Paragraph Tag',
+                    desc: 'The <code class="inline-code">p</code> tag creates a block of text with automatic spacing above and below.',
+                    code: `<p>This is a clean paragraph of text in HTML.</p>`
+                  },
+                  {
+                    heading: 'Line Break & Horizontal Rule',
+                    desc: 'Use <code class="inline-code">br</code> for a single line break and <code class="inline-code">hr</code> for a divider line.',
+                    code: `<p>First line<br>Second line after break</p>\n<hr>`
+                  }
+                ]
+              },
+              {
+                id: 'html-links-images',
+                title: 'Links & Images',
+                intro: 'Connect webpages together and display visual media cleanly.',
+                sections: [
+                  {
+                    heading: 'Anchor Tag (Hyperlink)',
+                    desc: 'The <code class="inline-code">href</code> attribute sets the destination URL. Add <code class="inline-code">target="_blank"</code> to open in a new tab.',
+                    code: `<a href="https://example.com" target="_blank">Visit Example Site</a>`
+                  },
+                  {
+                    heading: 'Image Tag',
+                    desc: 'Always include an <code class="inline-code">alt</code> attribute describing the image for accessibility.',
+                    code: `<img src="https://placehold.co/320x140/1e293b/60a5fa?text=HTML+Image" alt="Sample placeholder banner">`
+                  }
+                ]
+              },
+              {
+                id: 'html-formatting',
+                title: 'Formatting Tags',
+                intro: 'Emphasize text with semantic inline formatting elements.',
+                sections: [
+                  {
+                    heading: 'Bold & Strong Text',
+                    desc: 'Use <code class="inline-code">strong</code> for important text and <code class="inline-code">b</code> for purely visual boldness.',
+                    code: `<p>This word is <strong>important</strong> and this is <b>bold</b>.</p>`
+                  },
+                  {
+                    heading: 'Italic & Emphasized Text',
+                    desc: 'Use <code class="inline-code">em</code> for stressed emphasis and <code class="inline-code">i</code> for alternate voice or terms.',
+                    code: `<p>This is <em>emphasized</em> text and this is <i>italic</i>.</p>`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'html-inline-block',
+            title: 'Inline & Block Elements',
+            lessons: [
+              {
+                id: 'html-inline-vs-block',
+                title: 'Inline vs Block',
+                intro: 'Understanding how elements flow horizontally or vertically is key to page layout.',
+                sections: [
+                  {
+                    heading: 'Block Elements',
+                    desc: 'Elements like <code class="inline-code">div</code>, <code class="inline-code">p</code>, and <code class="inline-code">h1</code> always start on a new line and stretch full width.',
+                    code: `<div>I am a block element (full width).</div>\n<p>I start on the next line automatically.</p>`
+                  },
+                  {
+                    heading: 'Inline Elements',
+                    desc: 'Elements like <code class="inline-code">span</code>, <code class="inline-code">a</code>, and <code class="inline-code">strong</code> sit side by side on the same line.',
+                    code: `<span>Inline 1</span> <span>Inline 2</span> <a href="#">Inline Link</a>`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'html-lists',
+            title: 'HTML Lists',
+            lessons: [
+              {
+                id: 'html-lists-all',
+                title: 'Ordered, Unordered & Definition Lists',
+                intro: 'Organize related items into bullets, numbered steps, or term definitions.',
+                sections: [
+                  {
+                    heading: 'Unordered List (Bullets)',
+                    desc: 'Use <code class="inline-code">ul</code> with child <code class="inline-code">li</code> items when order does not matter.',
+                    code: `<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>`
+                  },
+                  {
+                    heading: 'Ordered List (Numbered)',
+                    desc: 'Use <code class="inline-code">ol</code> when the sequence of steps matters.',
+                    code: `<ol>\n  <li>Write HTML structure</li>\n  <li>Style with CSS</li>\n  <li>Add JS interactivity</li>\n</ol>`
+                  },
+                  {
+                    heading: 'Definition List',
+                    desc: 'Pair terms (<code class="inline-code">dt</code>) with descriptions (<code class="inline-code">dd</code>) inside <code class="inline-code">dl</code>.',
+                    code: `<dl>\n  <dt>HTML</dt>\n  <dd>Structures the webpage content.</dd>\n</dl>`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'html-tables',
+            title: 'HTML Tables',
+            lessons: [
+              {
+                id: 'html-creating-tables',
+                title: 'Creating Tables',
+                intro: 'Display structured rows and columns cleanly using semantic table tags.',
+                sections: [
+                  {
+                    heading: 'Basic Table Structure',
+                    desc: 'Use <code class="inline-code">tr</code> for rows, <code class="inline-code">th</code> for header cells, and <code class="inline-code">td</code> for data cells.',
+                    code: `<table border="1" cellpadding="8">\n  <thead>\n    <tr>\n      <th>Name</th>\n      <th>Track</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Aarav</td>\n      <td>HTML</td>\n    </tr>\n  </tbody>\n</table>`
+                  }
+                ]
+              },
+              {
+                id: 'html-table-spans',
+                title: 'Table Styling & Spans',
+                intro: 'Merge table cells across multiple columns or rows using colspan and rowspan.',
+                sections: [
+                  {
+                    heading: 'Using colspan',
+                    desc: 'The <code class="inline-code">colspan</code> attribute lets a cell span horizontally across multiple columns.',
+                    code: `<table border="1" cellpadding="8">\n  <tr>\n    <th colspan="2">Student Report</th>\n  </tr>\n  <tr>\n    <td>HTML</td>\n    <td>95%</td>\n  </tr>\n</table>`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'html-forms',
+            title: 'HTML Forms',
+            lessons: [
+              {
+                id: 'html-forms-intro',
+                title: 'Introduction to HTML Forms',
+                intro: 'Forms allow users to enter and submit data such as logins, searches, and feedback.',
+                sections: [
+                  {
+                    heading: 'Basic Form Container',
+                    desc: 'Wrap all form fields inside a <code class="inline-code">form</code> element with an <code class="inline-code">action</code> and <code class="inline-code">method</code>.',
+                    code: `<form action="/submit" method="POST">\n  <label for="user">Name:</label>\n  <input type="text" id="user" name="user" placeholder="Enter your name">\n  <button type="submit">Send</button>\n</form>`
+                  }
+                ]
+              },
+              {
+                id: 'html-input-types',
+                title: 'Input Types',
+                intro: 'Each HTML input type is designed for a specific kind of user data. Copy any individual input snippet below to use directly in your form.',
+                sections: [
+                  {
+                    heading: 'Text Input',
+                    desc: 'The text input type is the most basic form of input and is widely used for collecting simple text data. In the example below, the <code class="inline-code">placeholder</code> attribute provides a hint to the user about what to enter.',
+                    code: `<input type="text" name="username" placeholder="Enter your username">`
+                  },
+                  {
+                    heading: 'Password Input',
+                    desc: 'The password input type is similar to the text type but hides the characters entered by the user for security reasons.',
+                    code: `<input type="password" name="password" placeholder="Enter your password">`
+                  },
+                  {
+                    heading: 'Email Input',
+                    desc: 'The email input type validates that the user enters a properly formatted email address and displays an email keyboard on mobile devices.',
+                    code: `<input type="email" name="email" placeholder="Enter your email" required>`
+                  },
+                  {
+                    heading: 'Number Input',
+                    desc: 'Use <code class="inline-code">type="number"</code> for numeric values. You can restrict ranges with <code class="inline-code">min</code> and <code class="inline-code">max</code> attributes.',
+                    code: `<input type="number" name="age" min="1" max="120" placeholder="Enter your age">`
+                  },
+                  {
+                    heading: 'Checkbox Input',
+                    desc: 'Checkboxes allow users to select one or more options independently. Use <code class="inline-code">checked</code> to pre-select an option.',
+                    code: `<input type="checkbox" id="terms" name="terms" checked>\n<label for="terms">I agree to the terms and conditions</label>`
+                  },
+                  {
+                    heading: 'Radio Input',
+                    desc: 'Radio buttons allow users to pick only one option from a group. Give all related options the exact same <code class="inline-code">name</code> attribute.',
+                    code: `<input type="radio" id="html" name="track" value="html" checked>\n<label for="html">HTML</label>\n<input type="radio" id="css" name="track" value="css">\n<label for="css">CSS</label>`
+                  },
+                  {
+                    heading: 'Date Input',
+                    desc: 'The date input type displays a native browser calendar picker so users can easily choose a date.',
+                    code: `<input type="date" name="dob" id="dob">`
+                  },
+                  {
+                    heading: 'File Input',
+                    desc: 'Allows users to upload one or more files from their device. Use <code class="inline-code">accept</code> to limit allowed file types.',
+                    code: `<input type="file" name="resume" accept=".pdf,.doc,.docx">`
+                  },
+                  {
+                    heading: 'Submit Button',
+                    desc: 'The submit input or button sends the form data to the server for processing.',
+                    code: `<input type="submit" value="Submit Form">`
+                  }
+                ]
+              },
+              {
+                id: 'html-textarea-select',
+                title: 'Textarea & Select',
+                intro: 'Collect longer multi-line messages and dropdown choices from users.',
+                sections: [
+                  {
+                    heading: 'Textarea Element',
+                    desc: 'Use <code class="inline-code">textarea</code> when you want users to type multiple lines of text.',
+                    code: `<textarea name="message" rows="4" cols="40" placeholder="Write your message here..."></textarea>`
+                  },
+                  {
+                    heading: 'Select Dropdown',
+                    desc: 'Wrap <code class="inline-code">option</code> items inside a <code class="inline-code">select</code> tag to create a dropdown menu.',
+                    code: `<select name="course">\n  <option value="html">HTML</option>\n  <option value="css">CSS</option>\n  <option value="js">JavaScript</option>\n</select>`
+                  }
+                ]
+              },
+              {
+                id: 'html-more-forms',
+                title: 'More on Forms',
+                intro: 'Improve accessibility and form usability with labels and validation attributes.',
+                sections: [
+                  {
+                    heading: 'Accessible Label',
+                    desc: 'Link a <code class="inline-code">label</code> to an input using matching <code class="inline-code">for</code> and <code class="inline-code">id</code> attributes.',
+                    code: `<label for="city">City:</label>\n<input type="text" id="city" name="city" required>`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'html-head',
+            title: 'Head Elements',
+            lessons: [
+              {
+                id: 'html-meta-title',
+                title: 'Meta Tags & Title',
+                intro: 'Configure SEO, character encoding, and mobile viewport responsiveness.',
+                sections: [
+                  {
+                    heading: 'Viewport Meta Tag',
+                    desc: 'Essential for making your website scale properly on mobile phones and tablets.',
+                    code: `<meta name="viewport" content="width=device-width, initial-scale=1.0">`
+                  },
+                  {
+                    heading: 'Page Title & Description',
+                    desc: 'The <code class="inline-code">title</code> appears on browser tabs, and <code class="inline-code">description</code> helps search engines summarize your site.',
+                    code: `<title>Dev's Web Dev Academy</title>\n<meta name="description" content="Learn HTML, CSS, and JavaScript with clean tutorials.">`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'html-media',
+            title: 'HTML Media',
+            lessons: [
+              {
+                id: 'html-audio-video',
+                title: 'Audio, Video & Iframe',
+                intro: 'Embed playable media and external pages natively in HTML5.',
+                sections: [
+                  {
+                    heading: 'Audio Element',
+                    desc: 'Add the <code class="inline-code">controls</code> attribute so users can play, pause, and adjust volume.',
+                    code: `<audio src="sample.mp3" controls></audio>`
+                  },
+                  {
+                    heading: 'Video Element',
+                    desc: 'Embed videos with built-in playback controls and responsive width.',
+                    code: `<video src="demo.mp4" width="100%" controls></video>`
+                  },
+                  {
+                    heading: 'Iframe Element',
+                    desc: 'Display another webpage or embedded map inside your document.',
+                    code: `<iframe src="https://example.com" width="100%" height="220" title="Embedded Page"></iframe>`
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // CSS TRACK
+      // =======================================================================
+      css: {
+        name: 'CSS',
+        tutorialTitle: 'CSS Tutorial',
+        mode: 'html',
+        categories: [
+          {
+            id: 'css-intro',
+            title: 'Introduction',
+            lessons: [
+              {
+                id: 'css-basics',
+                title: 'CSS Basics',
+                intro: 'CSS (Cascading Style Sheets) controls the colors, spacing, typography, and layout of HTML elements.',
+                sections: [
+                  {
+                    heading: 'Basic Rule Syntax',
+                    desc: 'A CSS rule consists of a selector followed by property-value declarations inside curly braces.',
+                    code: `h1 {\n  color: #3b82f6;\n  font-size: 28px;\n}`
+                  }
+                ]
+              },
+              {
+                id: 'css-ways',
+                title: 'Ways to Add CSS',
+                intro: 'You can apply CSS inline, internally, or via an external stylesheet.',
+                sections: [
+                  {
+                    heading: 'Inline CSS',
+                    desc: 'Apply styles directly to a single element using the <code class="inline-code">style</code> attribute.',
+                    code: `<p style="color: #60a5fa; font-weight: bold;">Inline styled paragraph</p>`
+                  },
+                  {
+                    heading: 'External Stylesheet Link',
+                    desc: 'Recommended for real projects—link a separate <code class="inline-code">.css</code> file in your head tag.',
+                    code: `<link rel="stylesheet" href="styles.css">`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'css-selectors',
+            title: 'Selectors & Colors',
+            lessons: [
+              {
+                id: 'css-selectors-lesson',
+                title: 'Selectors',
+                intro: 'Target specific HTML elements using tag names, classes, and IDs.',
+                sections: [
+                  {
+                    heading: 'Class Selector',
+                    desc: 'Starts with a dot (<code class="inline-code">.</code>) and can be reused on multiple elements.',
+                    code: `.card {\n  padding: 16px;\n  border-radius: 10px;\n}`
+                  },
+                  {
+                    heading: 'ID Selector',
+                    desc: 'Starts with a hash (<code class="inline-code">#</code>) and targets a single unique element.',
+                    code: `#navbar {\n  background-color: #0f172a;\n}`
+                  }
+                ]
+              },
+              {
+                id: 'css-colors-lesson',
+                title: 'Colors & Backgrounds',
+                intro: 'Style elements with hex colors, RGBA transparency, and gradients.',
+                sections: [
+                  {
+                    heading: 'Linear Gradient',
+                    desc: 'Create smooth multi-color backgrounds with <code class="inline-code">linear-gradient()</code>.',
+                    code: `.banner {\n  background: linear-gradient(135deg, #2563eb, #7c3aed);\n  color: #ffffff;\n}`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'css-box-model',
+            title: 'Box Model & Typography',
+            lessons: [
+              {
+                id: 'css-box-model-lesson',
+                title: 'Box Model',
+                intro: 'Every element is a box made of content, padding, border, and margin.',
+                sections: [
+                  {
+                    heading: 'Padding, Border & Margin',
+                    desc: 'Use <code class="inline-code">padding</code> for inner spacing and <code class="inline-code">margin</code> for outer spacing.',
+                    code: `.box {\n  box-sizing: border-box;\n  padding: 20px;\n  border: 1px solid #334155;\n  margin: 16px 0;\n}`
+                  }
+                ]
+              },
+              {
+                id: 'css-fonts-lesson',
+                title: 'Fonts & Text',
+                intro: 'Control readability with font families, weights, and line heights.',
+                sections: [
+                  {
+                    heading: 'Readable Body Typography',
+                    desc: 'Set a comfortable <code class="inline-code">line-height</code> between 1.5 and 1.7 for long articles.',
+                    code: `body {\n  font-family: 'Inter', sans-serif;\n  line-height: 1.6;\n  font-size: 16px;\n}`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'css-layout',
+            title: 'Layout',
+            lessons: [
+              {
+                id: 'css-flexbox',
+                title: 'Flexbox',
+                intro: 'Align and distribute items cleanly in a row or column.',
+                sections: [
+                  {
+                    heading: 'Centering with Flexbox',
+                    desc: 'Combine <code class="inline-code">justify-content</code> and <code class="inline-code">align-items</code> for effortless centering.',
+                    code: `.container {\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  gap: 12px;\n}`
+                  }
+                ]
+              },
+              {
+                id: 'css-grid',
+                title: 'CSS Grid',
+                intro: 'Build responsive two-dimensional grids with rows and columns.',
+                sections: [
+                  {
+                    heading: '3-Column Equal Grid',
+                    desc: 'Use <code class="inline-code">repeat(3, 1fr)</code> to create three equal flexible columns.',
+                    code: `.grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}`
+                  }
+                ]
+              },
+              {
+                id: 'css-positioning',
+                title: 'Positioning',
+                intro: 'Control sticky headers, overlays, and exact element placement.',
+                sections: [
+                  {
+                    heading: 'Sticky Header',
+                    desc: 'Keep a navbar pinned to the top as the user scrolls.',
+                    code: `.header {\n  position: sticky;\n  top: 0;\n  z-index: 40;\n}`
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+
+      // =======================================================================
+      // JAVASCRIPT TRACK
+      // =======================================================================
+      js: {
+        name: 'JavaScript',
+        tutorialTitle: 'JavaScript Tutorial',
+        mode: 'js',
+        categories: [
+          {
+            id: 'js-intro',
+            title: 'Introduction',
+            lessons: [
+              {
+                id: 'js-basics',
+                title: 'JS Basics',
+                intro: 'JavaScript brings logic, interactivity, and dynamic updates to web pages.',
+                sections: [
+                  {
+                    heading: 'Console Output',
+                    desc: 'Use <code class="inline-code">console.log()</code> to inspect values and debug your code.',
+                    code: `console.log("Welcome to Dev's Web Dev Academy!");`
+                  }
+                ]
+              },
+              {
+                id: 'js-variables',
+                title: 'Variables & Data Types',
+                intro: 'Store values safely with modern const and let declarations.',
+                sections: [
+                  {
+                    heading: 'Using const and let',
+                    desc: 'Default to <code class="inline-code">const</code> for values that stay constant, and <code class="inline-code">let</code> for values that change.',
+                    code: `const academy = "Dev's Web Dev Academy";\nlet score = 90;\nconsole.log(academy, score);`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'js-control-flow',
+            title: 'Control Flow',
+            lessons: [
+              {
+                id: 'js-if-else',
+                title: 'If/Else',
+                intro: 'Run different blocks of code based on true or false conditions.',
+                sections: [
+                  {
+                    heading: 'Conditional Check',
+                    desc: 'Always use strict equality (<code class="inline-code">===</code>) to avoid type bugs.',
+                    code: `const score = 88;\nif (score >= 75) {\n  console.log("Passed with distinction!");\n} else {\n  console.log("Keep practicing!");\n}`
+                  }
+                ]
+              },
+              {
+                id: 'js-loops',
+                title: 'Loops',
+                intro: 'Repeat actions efficiently with for and while loops.',
+                sections: [
+                  {
+                    heading: 'For Loop',
+                    desc: 'Run a block a known number of times.',
+                    code: `for (let i = 1; i <= 5; i++) {\n  console.log("Step", i);\n}`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'js-functions-arrays',
+            title: 'Functions & Arrays',
+            lessons: [
+              {
+                id: 'js-functions',
+                title: 'Functions',
+                intro: 'Group reusable logic using regular or arrow functions.',
+                sections: [
+                  {
+                    heading: 'Arrow Function',
+                    desc: 'A concise modern syntax for writing functions.',
+                    code: `const greet = (name) => \`Hello, \${name}!\`;\nconsole.log(greet("Student"));`
+                  }
+                ]
+              },
+              {
+                id: 'js-arrays',
+                title: 'Arrays & Methods',
+                intro: 'Store ordered lists and transform them with map and filter.',
+                sections: [
+                  {
+                    heading: 'Array map()',
+                    desc: 'Creates a new array by transforming every element.',
+                    code: `const nums = [1, 2, 3, 4];\nconst doubled = nums.map(n => n * 2);\nconsole.log(doubled);`
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            id: 'js-dom',
+            title: 'DOM Manipulation',
+            lessons: [
+              {
+                id: 'js-selecting',
+                title: 'Selecting Elements',
+                intro: 'Find and update HTML elements directly from JavaScript.',
+                sections: [
+                  {
+                    heading: 'querySelector',
+                    desc: 'Selects the first element matching any CSS selector.',
+                    code: `const title = document.querySelector("h1");\nconsole.log("Selected:", title);`
+                  }
+                ]
+              },
+              {
+                id: 'js-events',
+                title: 'Event Listeners',
+                intro: 'Respond cleanly to clicks, typing, and form submissions.',
+                sections: [
+                  {
+                    heading: 'Click Event Listener',
+                    desc: 'Attach behavior with <code class="inline-code">addEventListener</code>.',
+                    code: `console.log("Example: btn.addEventListener('click', () => console.log('Clicked!'));");`
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let currentTrack = 'html';
+    let currentCategoryId = 'html-forms';
+    let currentLessonId = 'html-input-types'; // Start directly on Input Types so user sees it immediately!
+    let searchQuery = '';
+    let editorOpen = false;
+    let openCategories = new Set(['html-forms', 'css-intro', 'js-intro']);
+
+    function getFlatLessons(trackKey) {
+      const items = [];
+      TRACKS[trackKey].categories.forEach((cat) => {
+        cat.lessons.forEach((lesson) => {
+          items.push({ ...lesson, categoryId: cat.id, categoryTitle: cat.title });
+        });
+      });
+      return items;
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function highlightCode(code, mode) {
+      let esc = escapeHtml(code);
+      if (mode === 'js') {
+        esc = esc.replace(/(\/\/.*$)/gm, '<span class="tok-comment">$1</span>');
+        esc = esc.replace(/(".*?"|'.*?'|`[\s\S]*?`)/g, '<span class="tok-val">$1</span>');
+        esc = esc.replace(/\b(const|let|var|function|return|if|else|for|while)\b/g, '<span class="tok-kw">$1</span>');
+        esc = esc.replace(/\b(\d+)\b/g, '<span class="tok-num">$1</span>');
+        return esc;
+      }
+      // HTML & CSS
+      esc = esc.replace(/(&lt;!--[\s\S]*?--&gt;)/g, '<span class="tok-comment">$1</span>');
+      esc = esc.replace(/(&lt;!DOCTYPE\s+html&gt;)/gi, '<span class="tok-doctype">$1</span>');
+      esc = esc.replace(/(&lt;\/?[a-zA-Z0-9-]+)([\s\S]*?)(\/?&gt;)/g, (m, open, attrs, close) => {
+        const coloredAttrs = attrs.replace(/([a-zA-Z-]+)=("[^"]*")/g, '<span class="tok-attr">$1</span>=<span class="tok-val">$2</span>');
+        return `<span class="tok-tag">${open}</span>${coloredAttrs}<span class="tok-tag">${close}</span>`;
+      });
+      return esc;
+    }
+
+    // Toast helper
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-3.5 py-2 rounded-lg bg-slate-900 dark:bg-slate-800 border border-slate-700 text-slate-100 text-xs font-medium shadow-lg transition-all duration-200 opacity-0 translate-y-2';
+      el.textContent = msg;
+      container.appendChild(el);
+      requestAnimationFrame(() => el.classList.remove('opacity-0', 'translate-y-2'));
+      setTimeout(() => {
+        el.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => el.remove(), 220);
+      }, 1800);
+    }
+
+    // Individual Snippet Copy
+    function copySnippet(btnEl, encodedCode) {
+      const code = decodeURIComponent(encodedCode);
+      const ta = document.createElement('textarea');
+      ta.value = code;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        const original = btnEl.innerHTML;
+        btnEl.innerHTML = `<svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg><span class="text-emerald-400 text-[11px] font-semibold">Copied!</span>`;
+        setTimeout(() => { btnEl.innerHTML = original; }, 1600);
+        showToast('Snippet copied!');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    // Theme toggle (Default Dark)
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('devs_academy_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+    }
+
+    // Track switcher
+    function selectTrack(trackKey) {
+      currentTrack = trackKey;
+      const firstCat = TRACKS[trackKey].categories[0];
+      currentCategoryId = firstCat.id;
+      currentLessonId = firstCat.lessons[0].id;
+      openCategories.add(firstCat.id);
+      searchQuery = '';
+      const s = document.getElementById('search-input');
+      if (s) s.value = '';
+      editorOpen = false;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectLesson(catId, lessonId) {
+      currentCategoryId = catId;
+      currentLessonId = lessonId;
+      openCategories.add(catId);
+      editorOpen = false;
+      renderAll();
+      closeMobileSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleCategory(catId) {
+      if (openCategories.has(catId)) openCategories.delete(catId);
+      else openCategories.add(catId);
+      renderSidebar();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val.trim().toLowerCase();
+      renderSidebar();
+    }
+
+    // Render top track pills
+    function renderTrackTabs() {
+      const desktop = document.getElementById('track-tabs-desktop');
+      const mobile = document.getElementById('track-tabs-mobile');
+      desktop.innerHTML = '';
+      mobile.innerHTML = '';
+
+      ['html', 'css', 'js'].forEach((key) => {
+        const isActive = currentTrack === key;
+        const activeCls = 'bg-blue-600 text-white shadow-sm';
+        const idleCls = 'text-slate-600 dark:text-slate-300 hover:bg-slate-200/70 dark:hover:bg-slate-800';
+
+        const dBtn = document.createElement('button');
+        dBtn.className = `px-4 py-1.5 rounded-lg text-xs font-semibold transition-all ${isActive ? activeCls : idleCls}`;
+        dBtn.textContent = TRACKS[key].name;
+        dBtn.onclick = () => selectTrack(key);
+        desktop.appendChild(dBtn);
+
+        const mBtn = document.createElement('button');
+        mBtn.className = `py-1.5 rounded-lg text-xs font-semibold transition-all ${isActive ? activeCls : idleCls}`;
+        mBtn.textContent = TRACKS[key].name;
+        mBtn.onclick = () => selectTrack(key);
+        mobile.appendChild(mBtn);
+      });
+    }
+
+    // Render breadcrumb
+    function renderBreadcrumb() {
+      const track = TRACKS[currentTrack];
+      const flat = getFlatLessons(currentTrack);
+      const lesson = flat.find((l) => l.id === currentLessonId) || flat[0];
+
+      document.getElementById('breadcrumb-bar').innerHTML = `
+        <span>Tutorials</span>
+        <span class="text-slate-400">&gt;</span>
+        <span>${track.tutorialTitle}</span>
+        <span class="text-slate-400">&gt;</span>
+        <span>${lesson.categoryTitle}</span>
+        <span class="text-slate-400">&gt;</span>
+        <span class="text-slate-900 dark:text-white font-semibold">${lesson.title}</span>
+      `;
+    }
+
+    // Render collapsible category sidebar
+    function renderSidebar() {
+      const track = TRACKS[currentTrack];
+      document.getElementById('sidebar-heading').textContent = track.tutorialTitle;
+      const container = document.getElementById('sidebar-categories');
+      container.innerHTML = '';
+
+      track.categories.forEach((cat) => {
+        const filteredLessons = cat.lessons.filter(
+          (l) =>
+            l.title.toLowerCase().includes(searchQuery) ||
+            cat.title.toLowerCase().includes(searchQuery) ||
+            l.sections.some((s) => s.heading.toLowerCase().includes(searchQuery))
+        );
+        if (searchQuery && filteredLessons.length === 0) return;
+
+        const isOpen = searchQuery ? true : openCategories.has(cat.id);
+        const catEl = document.createElement('div');
+        catEl.className = 'mb-1';
+
+        const headerBtn = document.createElement('button');
+        headerBtn.className = 'w-full flex items-center justify-between px-3 py-2 rounded-lg text-left text-xs font-semibold text-slate-800 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors';
+        headerBtn.onclick = () => toggleCategory(cat.id);
+        headerBtn.innerHTML = `
+          <span>${cat.title}</span>
+          <svg class="w-4 h-4 shrink-0 text-slate-400 transition-transform duration-150 ${isOpen ? 'rotate-90 text-blue-400' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+          </svg>
+        `;
+        catEl.appendChild(headerBtn);
+
+        const bodyEl = document.createElement('div');
+        bodyEl.className = `accordion-body pl-3 ml-2 border-l border-slate-200 dark:border-slate-800 space-y-0.5 ${
+          isOpen ? 'mt-1 max-h-[600px] opacity-100' : 'max-h-0 opacity-0'
+        }`;
+
+        filteredLessons.forEach((lesson) => {
+          const isActive = lesson.id === currentLessonId;
+          const btn = document.createElement('button');
+          btn.className = `w-full text-left px-3 py-1.5 rounded-lg text-xs transition-colors ${
+            isActive
+              ? 'bg-blue-500/15 text-blue-700 dark:text-blue-400 font-semibold'
+              : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/50'
+          }`;
+          btn.textContent = lesson.title;
+          btn.onclick = () => selectLesson(cat.id, lesson.id);
+          bodyEl.appendChild(btn);
+        });
+
+        catEl.appendChild(bodyEl);
+        container.appendChild(catEl);
+      });
+    }
+
+    // Live Editor Toggle & Runner
+    function toggleLiveEditor() {
+      editorOpen = !editorOpen;
+      const box = document.getElementById('live-editor-panel');
+      const label = document.getElementById('editor-toggle-text');
+      if (box) {
+        box.classList.toggle('hidden', !editorOpen);
+        if (editorOpen) runLiveEditor();
+      }
+      if (label) {
+        label.textContent = editorOpen ? 'Hide Try It Yourself Editor' : 'Try It Yourself — Open Live Editor';
+      }
+    }
+
+    function runLiveEditor() {
+      const textarea = document.getElementById('live-editor-input');
+      const iframe = document.getElementById('live-editor-preview');
+      const consoleOut = document.getElementById('live-editor-console');
+      if (!textarea) return;
+
+      const mode = TRACKS[currentTrack].mode;
+      const code = textarea.value;
+
+      if (mode === 'js') {
+        if (consoleOut) {
+          consoleOut.innerHTML = '';
+          const logs = [];
+          const safeConsole = {
+            log: (...args) => logs.push(args.map((a) => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' '))
+          };
+          try {
+            new Function('console', code)(safeConsole);
+          } catch (err) {
+            logs.push('Error: ' + err.message);
+          }
+          consoleOut.innerHTML = logs.length
+            ? logs.map((l) => `<div class="px-2.5 py-1 rounded bg-slate-800/80 text-emerald-300 font-mono text-xs wrap-on">&gt; ${escapeHtml(l)}</div>`).join('')
+            : `<div class="text-xs text-slate-400 italic">No output yet.</div>`;
+        }
+      } else if (iframe) {
+        iframe.srcdoc = `<!DOCTYPE html><html><body style="font-family:sans-serif;padding:16px;color:#0f172a;">${code}</body></html>`;
+      }
+    }
+
+    // Render Main Documentation Content
+    function renderContent() {
+      const track = TRACKS[currentTrack];
+      const flat = getFlatLessons(currentTrack);
+      const currentIdx = flat.findIndex((l) => l.id === currentLessonId);
+      const lesson = flat[currentIdx] || flat[0];
+      const prevLesson = currentIdx > 0 ? flat[currentIdx - 1] : null;
+      const nextLesson = currentIdx < flat.length - 1 ? flat[currentIdx + 1] : null;
+
+      // Build individual subsections with separate copy boxes
+      const sectionsHtml = lesson.sections
+        .map((sec) => {
+          const encoded = encodeURIComponent(sec.code);
+          return `
+            <section class="mb-9">
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight mb-2.5">${sec.heading}</h2>
+              <p class="text-sm sm:text-[15px] leading-relaxed text-slate-600 dark:text-slate-300 mb-3.5 wrap-on">${sec.desc}</p>
+              
+              <!-- Individual Rounded Code Box with Right-Aligned Copy Button -->
+              <div class="group relative flex items-start justify-between gap-3 rounded-xl border border-slate-200 dark:border-slate-700/80 bg-slate-100 dark:bg-[#1e293b]/70 px-4 py-3.5">
+                <pre class="flex-1 min-w-0 font-mono text-xs sm:text-sm leading-relaxed wrap-on"><code>${highlightCode(sec.code, track.mode)}</code></pre>
+                <button
+                  type="button"
+                  onclick="copySnippet(this, '${encoded}')"
+                  title="Copy snippet"
+                  aria-label="Copy snippet"
+                  class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700/80 transition-colors"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                  </svg>
+                </button>
+              </div>
+            </section>
+          `;
+        })
+        .join('');
+
+      const combinedStarterCode = lesson.sections.map((s) => s.code).join('\n\n');
+
+      document.getElementById('lesson-content').innerHTML = `
+        <!-- Lesson Header -->
+        <header class="pb-6 mb-8 border-b border-slate-200 dark:border-slate-800">
+          <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-2">${lesson.categoryTitle}</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white mb-3">${lesson.title}</h1>
+          <p class="text-sm sm:text-base text-slate-600 dark:text-slate-400 leading-relaxed wrap-on">${lesson.intro}</p>
+        </header>
+
+        <!-- Individual Subsections -->
+        ${sectionsHtml}
+
+        <!-- Compact Collapsible Try It Yourself Live Editor -->
+        <div class="mt-10 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#111827] overflow-hidden">
+          <button
+            onclick="toggleLiveEditor()"
+            class="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-800/60 transition-colors"
+          >
+            <span class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="editor-toggle-text">Try It Yourself — Open Live Editor</span>
+            </span>
+            <span class="text-xs font-medium text-blue-600 dark:text-blue-400">Interactive Sandbox</span>
+          </button>
+
+          <div id="live-editor-panel" class="hidden border-t border-slate-200 dark:border-slate-800">
+            <div class="grid grid-cols-1 lg:grid-cols-2">
+              <div class="border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 bg-[#0b1120]">
+                <textarea
+                  id="live-editor-input"
+                  oninput="runLiveEditor()"
+                  spellcheck="false"
+                  class="w-full h-56 p-4 font-mono text-xs sm:text-sm bg-[#0b1120] text-slate-100 focus:outline-none resize-none wrap-on"
+                >${escapeHtml(combinedStarterCode)}</textarea>
+              </div>
+              <div class="bg-white dark:bg-[#0f172a]">
+                ${
+                  track.mode === 'js'
+                    ? `<div id="live-editor-console" class="w-full h-56 p-3 space-y-1.5 overflow-y-auto bg-[#0b1120]"></div>`
+                    : `<iframe id="live-editor-preview" title="Live Preview" sandbox="allow-scripts allow-modals" class="w-full h-56 border-0 bg-white"></iframe>`
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Previous / Next Navigation Bar -->
+        <nav class="mt-10 pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
+          ${
+            prevLesson
+              ? `<button onclick="selectLesson('${prevLesson.categoryId}', '${prevLesson.id}')" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#1e293b] text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-100 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">← ${prevLesson.title}</button>`
+              : `<div></div>`
+          }
+          ${
+            nextLesson
+              ? `<button onclick="selectLesson('${nextLesson.categoryId}', '${nextLesson.id}')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-xs sm:text-sm font-semibold text-white transition-colors">${nextLesson.title} →</button>`
+              : `<div></div>`
+          }
+        </nav>
+      `;
+    }
+
+    // Mobile drawer helpers
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('sidebar-backdrop').classList.add('hidden');
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      const sb = document.getElementById('sidebar');
+      if (sb.classList.contains('-translate-x-full')) openMobileSidebar();
+      else closeMobileSidebar();
+    });
+
+    function renderAll() {
+      renderTrackTabs();
+      renderBreadcrumb();
+      renderSidebar();
+      renderContent();
+    }
+
+    // Initialize saved theme (default dark)
+    try {
+      if (localStorage.getItem('devs_academy_theme') === 'light') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    } catch (e) {
+      document.documentElement.classList.add('dark');
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
